@@ -6,9 +6,9 @@ We will be using MS provided Bicep resource modules in the example (https://gith
 ## Using variables
 
 Bicep supports loading of variables loading of JSON files with variable definitions. 
-'''
+```
 loadJsonContent('variables.json')
-'''
+```
 
 
 # References
