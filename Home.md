@@ -5,10 +5,19 @@ We will be using MS provided Bicep resource modules in the example (https://gith
 
 ## Using variables
 
-Bicep supports loading of variables loading of JSON files with variable definitions. 
+Bicep supports loading of variables loading of JSON files with variable definitions. It is possible to further point into the json properties but this is omitted for simplicity. 
 ```
-loadJsonContent('variables.json')
+loadJsonContent('variables-dev.json')
 ```
+yq is a standalone tool that can be used to convert environment specific variable files for the deployment. Conversion is done at pipeline level before the deployment. The example below can use template literal expression to concatenate the environment string to the yaml variable file. 
+
+```
+yq -P variables-dev.yml -o json > variables.json
+
+
+```
+
+
 
 
 # References
