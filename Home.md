@@ -1,6 +1,6 @@
 # Bicep deployments using YAML based variables (Azure, DevOps, Bicep)
 ## Intro
-Bicep deployments are typically done using one parameter file that maps directly to the Bicep file. Each parameter file needs to have exact parameter match for the deployment to succeed. This leads to a situation where parameter files are hard to share for other deployments. It is also beneficial to make Bicep deployments modular. Variables can be used instead of parameters. It has both advantages and some drawbacks such as secure parameters. The advantage is that you can create a variable file which shared between multiple related deployments. Using a YAML based variable definition makes the variable file easy to maintain, as it is more human readable than the JSON format. 
+Bicep deployments are typically done using one parameter file that maps directly to the Bicep file. Each parameter file needs to have exact parameter match for the deployment to succeed. This leads to a situation where parameter files are hard to share for other deployments. It is also beneficial to make Bicep deployments modular. Variables can be used instead of parameters. It has both advantages and some drawbacks such as secure parameters. The advantage is that you can create a variable file which is shared between multiple related deployments. Using a YAML based variable definition makes the variable file easy to maintain, as it is more human readable than the JSON format. 
 We will be using MS provided Bicep resource modules in the example (https://github.com/Azure/ResourceModules). These contains extensive and well defined Bicep templates with related documenation. A typical landing zone scenario with virtual network provisioning is presented. 
 
 ## YAML based variables
@@ -28,7 +28,7 @@ A separate YAML template file can be used for shared variables between pipeline 
 
 ```
 // main.bicep
-loadJsonContent('template-variables.json')   // Shared YAML variables for scripts and bicep deployments as JSON
+loadJsonContent('template-variables.json')   // Shared YAML variables for scripts and bicep deployments converted to JSON
 loadJsonContent('bicep-variables.json')  // Only for bicep deployments
 
 param vnetName string = landingZone.vnet.name  // Reads from bicep-variables.json properties
@@ -40,7 +40,7 @@ param vnetResourceGroup string = variables.vnetResourceGroup // Reads from templ
 
 
 ### YAML template file string interpolation in bicep deployments
-String interpolation in a template file also be used. The values needs to be give at deployment time, as in the example below. These have higher priority.
+String interpolation in a template file can also be used. The values needs to be give at deployment time, as in the example below. These have higher priority.
 YAML variables containing string interpolation are not usable as such and can be filtered out with yq during conversion to JSON. 
 
 ```
