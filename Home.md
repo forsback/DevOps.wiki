@@ -23,7 +23,7 @@ param vnetName string = landingZone.vnet.name  // Reads from bicep-variables.jso
 
 ```
 
-YAML variables with more complex data structures cannot be used as template variables the pipeline. Only string, boolean and numbers are supported. 
+YAML variables with more complex data structures cannot be used as template variables for the pipeline. Only string, boolean and numbers are supported. 
 A separate YAML template file can be used for shared variables between pipeline scripts and bicep deployments. 
 
 ```
@@ -39,7 +39,7 @@ param vnetResourceGroup string = variables.vnetResourceGroup // Reads from templ
 ```
 
 
-## YAML template file string interpolation in bicep deployments
+### YAML template file string interpolation in bicep deployments
 String interpolation in a template file also be used. The values needs to be give at deployment time, as in the example below. These have higher priority.
 YAML variables containing string interpolation are not usable as such and can be filtered out with yq during conversion to JSON. 
 
