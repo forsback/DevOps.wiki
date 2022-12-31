@@ -28,7 +28,9 @@ loadJsonContent('template-variables.json')   // Can be used by scripts and in bi
 loadJsonContent('variables.json')  // Only for bicep deployments
 
 param vnetName string = landingZone.vnet.name  // Reads from variables.json properties
-param otherResourceGroup string = variables.otherResourceGroup // Reads from template-variables.json file. Note that variables is the root property in this case. Otherwise it cannot be used at script/pipeline level. 
+param otherResourceGroup string = variables.otherResourceGroup // Reads from template-variables.json file. 
+                                                               // Note that variables is the root property in this case. 
+                                                               // Otherwise it cannot be used at script/pipeline level. 
 ....
 
 ```
