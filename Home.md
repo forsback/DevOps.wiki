@@ -29,6 +29,17 @@ param vnetName string = landingZone.vnet.name  // Reads from bicep-variables.jso
 YAML variables with more complex data structures cannot be used as template file for the pipeline or scripts. A separate YAML template file can be used for these scenarios. Only string, boolean and numbers are supported for variable templates. An example would be a vnet resource group name from the template variable file. This variable is shared between e.g. pipline CLI/PS tasks and bicep deployments. 
 
 ```
+// file bicep-variables-dev.yml, converted to json as part of pipeline execution
+#DEV
+vnet:
+  name: vnetTest
+...
+
+// file template-variables.yml, converted to json as part of pipeline execution
+variables:
+  vnetResourceGroup: vnet-dev-rg
+...
+
 // main.bicep
 loadJsonContent('template-variables.json')   // Shared YAML variables for scripts and bicep deployments converted to JSON
 loadJsonContent('bicep-variables.json')  // Only for bicep deployments
