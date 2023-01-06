@@ -89,7 +89,7 @@ az deployment group create \
 The DevOps repository contains an example of vnet provisioning using MS provided bicep resource modules. YAML based variables are converted to JSON and loaded into the bicep main file. Everything is in one directory for simplicity reasons. 
 
 
-# Concusions
+# Conclusions
 ## Advantages
 Modular and sharable variable files are easier to maintain across different deployments. Readability is improved when using YAML format as a source for the variable definitions. 
 
