@@ -44,8 +44,8 @@ One other alternative is to have a special section in the landing zone related Y
 
 
 ### YAML template file string interpolation in bicep deployments
-String interpolation in a template file can also be used. The values needs to be given before pipeline execution, as in the example below. These have higher priority. Both pipeline parameters and pipeline UI variables can be used. 
-YAML variables containing string interpolation expression are not usable as such for JSON conversion.
+String interpolation in a template file can also be used. The values needs to be given before pipeline execution, as in the example below. These have higher priority in deployments, see example below. Both pipeline parameters and pipeline UI variables can be used. 
+YAML variables containing string interpolation expression are not usable for JSON conversion. Template literal expression syntax has no meaning in the JSON context. 
 
 ```
 # file template-variables.yml
@@ -70,9 +70,8 @@ variables:
 ...
 # Part of pipeline CLI task
 az deployment group create \
-      --resource-group ${{ variables.vnetResourceGroup }} \
-      --template-file main.bicep \
-      --parameters vnetName=${{ variables.vnetName }}   // This will override previous vnetName if given.
+      --resource-group ${{ variables.vnetResourceGroup }} \ // This will override previous RG Name if given.
+      --template-file main.bicep 
 ```
 
 ## Example
