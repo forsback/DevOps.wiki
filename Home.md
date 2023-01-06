@@ -25,8 +25,8 @@ param vnetName string = landingZone.vnet.name  // Reads from bicep-variables.jso
 
 ```
 
-YAML variables with more complex data structures cannot be used as template variables for the pipeline or scripts. Only string, boolean and numbers are supported for template file variable templates. 
-A separate YAML template file can be used for shared variables between pipeline scripts and bicep deployments. One other alternative is to have a special section in the YAML file and extract those variables with simple YAML notation using "yq".
+### Shared variables between pipeline and bicep deployments
+YAML variables with more complex data structures cannot be used as template file for the pipeline or scripts. A separate YAML template file can be used for these scenarios. Only string, boolean and numbers are supported for variable templates. An example would be a vnet resource group name from the template variable file. This variable is shared between e.g. pipline CLI/PS tasks and bicep deployments. 
 
 ```
 // main.bicep
@@ -35,17 +35,39 @@ loadJsonContent('bicep-variables.json')  // Only for bicep deployments
 
 param vnetName string = landingZone.vnet.name  // Reads from bicep-variables.json properties
 param vnetResourceGroup string = variables.vnetResourceGroup // Reads from template-variables.json file. 
-                                                             // Note that variables is the root property in this case. 
+                                                             // Note that variables has to be the root property in this case. 
                                                              // Otherwise it cannot be used as template variable for scripts at pipeline level. 
 
 ```
+One other alternative is to have a special section in the landing zone related YAML file and extract those variables and create a new file with simple YAML notation (with variables root property). Please refer to yq documention in [1] for more information.
+
 
 
 ### YAML template file string interpolation in bicep deployments
-String interpolation in a template file can also be used. The values needs to be give at deployment time, as in the example below. These have higher priority.
-YAML variables containing string interpolation are not usable as such and can be filtered out with yq during conversion to JSON. 
+String interpolation in a template file can also be used. The values needs to be given before pipeline execution, as in the example below. These have higher priority. Both pipeline parameters and pipeline UI variables can be used. 
+YAML variables containing string interpolation expression are not usable as such for JSON conversion.
 
 ```
+# file template-variables.yml
+parameters:
+  env: ''
+variables:
+  vnetResourceGroup: vnet-${{ parameters.env }}-rg
+...
+
+
+# file azure-pipelines.yml
+parameters:
+- name: env
+  values:
+  - dev
+  - qa   
+  - prod
+
+variables:
+- template: template-variables.yml # Simple notation in template variable file.
+    env:  ${{parameters.env}} 
+...
 # Part of pipeline CLI task
 az deployment group create \
       --resource-group ${{ variables.vnetResourceGroup }} \
@@ -54,9 +76,10 @@ az deployment group create \
 ```
 
 ## Example
-The DevOps repository contains an example of vnet provisioning using MS provided bicep resource modules. YAML based variables are converted to JSON and loaded into the bicep main file. 
+The DevOps repository contains an example of vnet provisioning using MS provided bicep resource modules. YAML based variables are converted to JSON and loaded into the bicep main file. Everything is in one directory for simplicity reasons. 
 
 
+# Concusions
 ## Advantages
 Modular and sharable variable files are easier to maintain across different deployments. Readability is improved when using YAML format as a source for the variable definitions. 
 
