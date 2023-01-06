@@ -1,6 +1,7 @@
 # Bicep deployments using YAML based variables (Azure, DevOps, Bicep)
 ## Intro
-Bicep deployments are typically done using one parameter file that maps directly to the Bicep file. Each parameter file needs to have exact parameter match for the deployment to succeed. This leads to a situation where parameter files are hard to share for other deployments. It is also beneficial to make Bicep deployments modular. Variables can be used instead of parameters. It has both advantages and some drawbacks such as secure parameters. The advantage is that you can create a variable file which is shared between multiple related deployments. Using a YAML based variable definition makes the variable file easy to maintain, as it is more human readable than the JSON format. 
+Bicep deployments are typically done using one parameter file that maps directly to the Bicep file. Each parameter file needs to have exact parameter match for the deployment to succeed. This leads to a situation where parameter files are hard to share for other deployments. Variables can be used instead of parameters. It has both advantages and some drawbacks such as secure parameters. The advantage is that you can create a variable file which is shared between multiple related deployments. This makes it easier to implement modular deployments.
+Using a YAML based variable definition makes the variable file easier to maintain, as it is more human readable than the JSON format. 
 We will be using MS provided Bicep resource modules in the example (https://github.com/Azure/ResourceModules). These contains extensive and well defined Bicep templates with related documenation. A typical landing zone scenario with virtual network provisioning is presented. 
 
 
@@ -24,8 +25,8 @@ param vnetName string = landingZone.vnet.name  // Reads from bicep-variables.jso
 
 ```
 
-YAML variables with more complex data structures cannot be used as template variables for the pipeline. Only string, boolean and numbers are supported. 
-A separate YAML template file can be used for shared variables between pipeline scripts and bicep deployments. One other alternative is to have a special section in the YAML file and extract those variables with simple data structure using "yq".
+YAML variables with more complex data structures cannot be used as template variables for the pipeline or scripts. Only string, boolean and numbers are supported for template file variable templates. 
+A separate YAML template file can be used for shared variables between pipeline scripts and bicep deployments. One other alternative is to have a special section in the YAML file and extract those variables with simple YAML notation using "yq".
 
 ```
 // main.bicep
