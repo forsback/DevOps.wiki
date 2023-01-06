@@ -25,7 +25,7 @@ param vnetName string = landingZone.vnet.name  // Reads from bicep-variables.jso
 ```
 
 YAML variables with more complex data structures cannot be used as template variables for the pipeline. Only string, boolean and numbers are supported. 
-A separate YAML template file can be used for shared variables between pipeline scripts and bicep deployments. 
+A separate YAML template file can be used for shared variables between pipeline scripts and bicep deployments. One other alternative is to have a special section in the YAML file and extract those variables with simple data structure using "yq".
 
 ```
 // main.bicep
@@ -47,17 +47,20 @@ YAML variables containing string interpolation are not usable as such and can be
 ```
 # Part of pipeline CLI task
 az deployment group create \
-      --resource-group vnet-dev-rg \
+      --resource-group ${{ variables.vnetResourceGroup }} \
       --template-file main.bicep \
       --parameters vnetName=${{ variables.vnetName }}   // This will override previous vnetName if given.
 ```
 
 ## Example
-The DevOps repository above contains an example of vnet provisioning using MS provided bicep resource modules. YAML based variables are converted to JSON and loaded into the bicep main file. 
+The DevOps repository contains an example of vnet provisioning using MS provided bicep resource modules. YAML based variables are converted to JSON and loaded into the bicep main file. 
 
 
 ## Advantages
 Modular and sharable variable files are easier to maintain across different deployments. Readability is improved when using YAML format as a source for the variable definitions. 
+
+## Drawbacks
+In some cases a separate parameter file might be needed. It would only contain a few parameters.
 
 # References
 1. Bicep resource modules, https://github.com/Azure/ResourceModules
